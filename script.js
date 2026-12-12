@@ -1,0 +1,253 @@
+const products = {
+  home: {
+    name: 'Maroc Home',
+    image: 'assets/maroc-home.jpg',
+    price: 349,
+    description: 'Un rouge intense, des finitions vertes et des motifs inspirés de l’art marocain. Un maillot pensé pour les supporters.'
+  },
+  away: {
+    name: 'Maroc Away',
+    image: 'assets/maroc-away.jpg',
+    price: 349,
+    description: 'Une base blanche, une bande rouge et des détails verts. Les motifs géométriques rappellent l’architecture marocaine.'
+  }
+};
+const sizes = ['S', 'M', 'L', 'XL', 'XXL'];
+const delivery = 30;
+const storageKey = 'atlas-seven-cart-v1';
+const byId = (id) => document.getElementById(id);
+const money = (amount) => `${amount.toLocaleString('fr-MA')} DH`;
+const lineTotal = (item) => products[item.productId].price * item.quantity;
+const subtotal = () => cart.reduce((sum, item) => sum + lineTotal(item), 0);
+const productDialog = byId('product-dialog');
+const productForm = byId('product-form');
+const cartDialog = byId('cart-dialog');
+const cartItems = byId('cart-items');
+const checkoutForm = byId('checkout-stage');
+let cart = restoreCart();
+let selectedProductId;
+let isInitialRender = true;
+let toastTimer;
+
+function showToast(message) {
+  const toast = byId('toast');
+  if (!toast) return;
+  clearTimeout(toastTimer);
+  toast.textContent = message;
+  toast.hidden = false;
+  requestAnimationFrame(() => toast.classList.add('is-visible'));
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('is-visible');
+    setTimeout(() => {
+      if (!toast.classList.contains('is-visible')) toast.hidden = true;
+    }, 300);
+  }, 2800);
+}
+
+function restoreCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    if (!Array.isArray(saved)) return [];
+    return saved.filter((item) =>
+      item && Object.hasOwn(products, item.productId) && sizes.includes(item.size) &&
+      Number.isSafeInteger(item.quantity) && item.quantity > 0
+    );
+  } catch {
+    return [];
+  }
+}
+
+function updateCart() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(cart));
+  } catch {
+    // The current cart still works when the browser blocks local storage.
+  }
+  const count = cart.reduce((total, item) => total + item.quantity, 0);
+  const countEl = byId('cart-count');
+  countEl.textContent = count;
+  if (!isInitialRender) {
+    countEl.classList.remove('is-bumped');
+    void countEl.offsetWidth;
+    countEl.classList.add('is-bumped');
+  }
+  isInitialRender = false;
+  byId('cart-toggle').setAttribute('aria-label', `Panier, ${count} article${count === 1 ? '' : 's'}`);
+  renderCart();
+}
+
+function openProduct(productId) {
+  selectedProductId = productId;
+  const product = products[productId];
+  const image = byId('product-image');
+  image.src = product.image;
+  image.alt = `Maillot ${product.name}`;
+  byId('product-title').textContent = product.name;
+  byId('product-description').textContent = product.description;
+  byId('product-price').textContent = money(product.price);
+  byId('product-sizes').innerHTML = sizes.map((size) => `
+    <label class="size-option">
+      <input class="sr-only" type="radio" name="size" value="${size}" required>
+      <span>${size}</span>
+    </label>
+  `).join('');
+  productDialog.showModal();
+}
+
+function renderCart() {
+  byId('cart-summary').hidden = !cart.length;
+  byId('cart-subtotal').textContent = money(subtotal());
+
+  if (!cart.length) {
+    cartItems.innerHTML = '<div><p class="cart-empty">Votre panier est vide.</p><button class="button button-outline" type="button" data-close>Continuer mes achats</button></div>';
+    return;
+  }
+
+  cartItems.innerHTML = cart.map((item, index) => {
+    const product = products[item.productId];
+    const label = `${product.name}, taille ${item.size}`;
+    return `
+      <article class="cart-item">
+        <img src="${product.image}" alt="" width="72" height="72">
+        <div>
+          <h3>${product.name}</h3>
+          <p>Taille ${item.size}</p>
+          <div class="cart-item-tools">
+            <div class="quantity" role="group" aria-label="Quantité, ${label}">
+              <button type="button" data-index="${index}" data-action="decrease" aria-label="Diminuer la quantité de ${label}">−</button>
+              <span>${item.quantity}</span>
+              <button type="button" data-index="${index}" data-action="increase" aria-label="Augmenter la quantité de ${label}">+</button>
+            </div>
+            <button type="button" class="text-button" data-index="${index}" data-action="remove" aria-label="Retirer ${label} du panier">Retirer</button>
+          </div>
+        </div>
+        <strong>${money(lineTotal(item))}</strong>
+      </article>
+    `;
+  }).join('');
+}
+
+function showCartStage(stage) {
+  const titles = { cart: 'Votre panier', checkout: 'Votre commande', success: 'Commande confirmée' };
+  byId('cart-title').textContent = titles[stage];
+  byId('cart-stage').hidden = stage !== 'cart';
+  checkoutForm.hidden = stage !== 'checkout';
+  byId('success-stage').hidden = stage !== 'success';
+  if (cartDialog.open) byId('cart-title').focus();
+}
+
+function openCart() {
+  showCartStage('cart');
+  cartDialog.showModal();
+  byId('cart-title').focus();
+}
+
+document.querySelectorAll('[data-product]').forEach((button) => {
+  button.addEventListener('click', () => openProduct(button.dataset.product));
+});
+
+for (const dialog of [productDialog, cartDialog]) {
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog || event.target.closest('[data-close]')) dialog.close();
+  });
+}
+
+productForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const size = new FormData(productForm).get('size');
+  if (!sizes.includes(size)) return;
+  const existing = cart.find((item) => item.productId === selectedProductId && item.size === size);
+  if (existing) existing.quantity++;
+  else cart.push({ productId: selectedProductId, size, quantity: 1 });
+  updateCart();
+  productDialog.close();
+  openCart();
+  const addedMessage = `${products[selectedProductId].name}, taille ${size}, ajouté au panier.`;
+  byId('shop-status').textContent = addedMessage;
+  showToast(addedMessage);
+});
+
+byId('cart-toggle').addEventListener('click', openCart);
+
+cartItems.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-action]');
+  if (!button) return;
+  const index = Number(button.dataset.index);
+  const item = cart[index];
+  const action = button.dataset.action;
+  if (action === 'remove') item.quantity = 0;
+  else item.quantity += action === 'increase' ? 1 : -1;
+
+  if (!item.quantity) cart.splice(index, 1);
+  updateCart();
+  const focusIndex = Math.min(index, cart.length - 1);
+  const nextButton = cartItems.querySelector(`[data-index="${focusIndex}"][data-action="${action}"]`);
+  (nextButton || cartItems.querySelector('button') || byId('cart-title')).focus();
+  byId('shop-status').textContent = item.quantity
+    ? `Quantité de ${products[item.productId].name}, taille ${item.size} : ${item.quantity}.`
+    : `${products[item.productId].name}, taille ${item.size}, retiré du panier.`;
+});
+
+byId('checkout-toggle').addEventListener('click', () => {
+  if (!cart.length) return;
+  byId('checkout-subtotal').textContent = money(subtotal());
+  byId('checkout-delivery').textContent = money(delivery);
+  byId('checkout-total').textContent = money(subtotal() + delivery);
+  showCartStage('checkout');
+});
+
+byId('back-to-cart').addEventListener('click', () => showCartStage('cart'));
+cartDialog.addEventListener('close', () => {
+  if (!cartDialog.open) checkoutForm.reset();
+});
+
+checkoutForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (!cart.length) return;
+  cart = [];
+  updateCart();
+  checkoutForm.reset();
+  showCartStage('success');
+  showToast('Commande test confirmée !');
+});
+
+function initScrollEffects() {
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach((el) => observer.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  const header = document.querySelector('.site-header');
+  const progress = byId('scroll-progress');
+  let ticking = false;
+
+  const updateScroll = () => {
+    const scrollTop = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if (header) header.classList.toggle('is-scrolled', scrollTop > 24);
+    if (progress) {
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+      progress.style.transform = `scaleX(${ratio})`;
+    }
+    ticking = false;
+  };
+
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(updateScroll);
+  }, { passive: true });
+  updateScroll();
+}
+
+updateCart();
+initScrollEffects();
