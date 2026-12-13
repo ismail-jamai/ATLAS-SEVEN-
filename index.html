@@ -17,20 +17,21 @@
 
   <header class="site-header" id="top">
     <div class="shell header-inner">
+      <button class="menu-toggle" type="button" id="menu-toggle" aria-label="Menu" aria-expanded="false"><span></span></button>
       <a class="wordmark" href="#top" aria-label="NORIVAI, accueil">
         <img class="brand-crest" src="assets/norivai-logo.jpg" alt="" width="36" height="36">
         <span>NORI<span class="brand-gold">VAI</span></span>
       </a>
-      <nav aria-label="Navigation principale">
+      <nav id="main-nav" aria-label="Navigation principale">
         <a href="#top">Accueil</a>
         <a href="#boutique">Boutique</a>
         <a href="#apropos">À propos</a>
-        <a href="#guide">Guide</a>
+        <a href="#guide" class="nav-desktop-only">Guide</a>
         <a href="#contact">Contact</a>
       </nav>
       <button class="cart-toggle" type="button" id="cart-toggle">
         <span class="bag-icon" aria-hidden="true"></span>
-        <span>Panier</span>
+        <span class="cart-label">Panier</span>
         <span id="cart-count" class="cart-count">0</span>
       </button>
     </div>
@@ -42,6 +43,7 @@
       <div class="hero-pattern" aria-hidden="true"></div>
       <div class="shell hero-inner">
         <div class="hero-copy">
+          <p class="hero-brand-mobile hero-anim" style="--d: 0" aria-hidden="true">NORIVAI</p>
           <p class="eyebrow hero-anim" style="--d: 0"><span></span> NORIVAI — Collection Maroc</p>
           <h1 id="hero-title" class="hero-anim" style="--d: 1">WEAR YOUR<br><span>PRIDE</span>.</h1>
           <p class="hero-subtitle hero-anim" style="--d: 2">L’élégance du sport, l’inspiration du Maroc</p>
@@ -49,6 +51,7 @@
           <div class="hero-actions hero-anim" style="--d: 4">
             <a class="button button-gold" href="#boutique">Découvrir la collection</a>
             <a class="button button-ghost" href="#apropos">À propos de NORIVAI</a>
+            <a class="cta-down-badge" href="#boutique" aria-label="Descendre vers la collection">↓</a>
           </div>
           <ul class="hero-specs hero-anim" style="--d: 5" aria-label="Points forts de la collection">
             <li><span>✦</span> Tissu respirant</li>
@@ -58,19 +61,20 @@
         </div>
 
         <div class="hero-trio hero-anim-figure" aria-label="Aperçu des trois maillots de la collection Maroc">
-          <button type="button" class="trio-card trio-left" data-product="home" aria-label="Voir le maillot ATLAS LEGEND">
-            <img src="assets/maroc-home.jpg" alt="Maillot ATLAS LEGEND rouge, vert et doré" width="1024" height="1024">
-            <span>ATLAS LEGEND</span>
-          </button>
-          <button type="button" class="trio-card trio-center" data-product="away" aria-label="Voir le Maillot Blanc – Away">
+          <button type="button" class="trio-card trio-left" data-product="away" aria-label="Voir le Maillot Blanc – Away">
             <img src="assets/maroc-away.jpg" alt="Maillot Blanc – Away" width="1024" height="1024">
-            <span>BLANC AWAY</span>
+            <span>AWAY</span>
           </button>
-          <button type="button" class="trio-card trio-right" data-product="black" aria-label="Voir le maillot ATLAS NIGHT">
+          <button type="button" class="trio-card trio-center" data-product="black" aria-label="Voir le maillot ATLAS NIGHT">
             <img src="assets/maroc-black.jpg" alt="Maillot ATLAS NIGHT noir, vert émeraude et doré" width="1024" height="1280">
             <span>ATLAS NIGHT</span>
           </button>
+          <button type="button" class="trio-card trio-right" data-product="home" aria-label="Voir le maillot ATLAS LEGEND">
+            <img src="assets/maroc-home.jpg" alt="Maillot ATLAS LEGEND rouge, vert et doré" width="1024" height="1024">
+            <span>ATLAS LEGEND</span>
+          </button>
         </div>
+        <p class="trio-caption-mobile" aria-hidden="true"><span></span>COLLECTION MAROC<span></span></p>
       </div>
     </section>
 

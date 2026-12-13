@@ -290,3 +290,12 @@ function initScrollEffects() {
 
 updateCart();
 initScrollEffects();
+
+const menuToggle = byId('menu-toggle');
+const siteHeader = document.querySelector('.site-header');
+if (menuToggle && siteHeader) {
+  menuToggle.addEventListener('click', () => {
+    const open = siteHeader.classList.toggle('is-menu-open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+  });
+}
