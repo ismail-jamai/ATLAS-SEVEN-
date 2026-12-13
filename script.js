@@ -1,22 +1,55 @@
 const products = {
   home: {
-    name: 'Maroc Home',
+    name: 'ATLAS LEGEND',
+    ref: 'Produit 1 · Collection Maroc',
     image: 'assets/maroc-home.jpg',
-    price: 349,
-    description: 'Un rouge intense, des finitions vertes et des motifs inspirés de l’art marocain. Un maillot pensé pour les supporters.'
+    price: 199,
+    currency: 'DH',
+    sizes: ['S', 'M', 'L', 'XL'],
+    description: 'Un maillot sportif et dynamique inspiré des couleurs du Maroc.',
+    specs: [
+      ['Couleurs', 'Rouge, vert et doré'],
+      ['Design', 'Numéro 10, étoile marocaine et motifs géométriques'],
+      ['Style', 'Sportif et dynamique'],
+      ['Paiement', 'À la livraison (COD)']
+    ]
   },
   away: {
-    name: 'Maroc Away',
+    name: 'Maillot Blanc – Away',
+    ref: 'Produit 2 · Réf. LDA-001',
     image: 'assets/maroc-away.jpg',
-    price: 349,
-    description: 'Une base blanche, une bande rouge et des détails verts. Les motifs géométriques rappellent l’architecture marocaine.'
+    price: 250,
+    currency: 'MAD',
+    description: 'Un maillot qui représente l’élégance et la fierté marocaine.',
+    specs: [
+      ['Couleur', 'Blanc, rouge et vert'],
+      ['Design', 'Bande rouge sur la poitrine, col vert et détails inspirés de l’art marocain'],
+      ['Paiement', 'À la livraison (COD)'],
+      ['Public cible', 'Supporters et amateurs de football']
+    ]
+  },
+  black: {
+    name: 'ATLAS NIGHT',
+    ref: 'Produit 3 · Édition Luxe',
+    image: 'assets/maroc-black.jpg',
+    price: 229,
+    currency: 'DH',
+    sizes: ['S', 'M', 'L', 'XL'],
+    description: 'Style élégant, sportif et luxueux.',
+    specs: [
+      ['Couleur', 'Noir, vert émeraude et doré'],
+      ['Design', 'Grande étoile marocaine au centre du T-shirt'],
+      ['Motifs', 'Décorations géométriques marocaines'],
+      ['Col', 'Vert avec des détails dorés'],
+      ['Style', 'Élégant, sportif et luxueux']
+    ]
   }
 };
 const sizes = ['S', 'M', 'L', 'XL', 'XXL'];
 const delivery = 30;
-const storageKey = 'atlas-seven-cart-v1';
+const storageKey = 'norivai-cart-v1';
 const byId = (id) => document.getElementById(id);
-const money = (amount) => `${amount.toLocaleString('fr-MA')} DH`;
+const money = (amount, currency = 'MAD') => `${amount.toLocaleString('fr-MA')} ${currency}`;
 const lineTotal = (item) => products[item.productId].price * item.quantity;
 const subtotal = () => cart.reduce((sum, item) => sum + lineTotal(item), 0);
 const productDialog = byId('product-dialog');
@@ -82,10 +115,15 @@ function openProduct(productId) {
   const image = byId('product-image');
   image.src = product.image;
   image.alt = `Maillot ${product.name}`;
+  byId('product-ref').textContent = product.ref || 'Collection Maroc';
   byId('product-title').textContent = product.name;
   byId('product-description').textContent = product.description;
-  byId('product-price').textContent = money(product.price);
-  byId('product-sizes').innerHTML = sizes.map((size) => `
+  byId('product-specs').innerHTML = (product.specs || [])
+    .map(([label, val]) => `<li><strong>${label} :</strong> ${val}</li>`)
+    .join('');
+  byId('product-price').textContent = money(product.price, product.currency);
+  const productSizes = product.sizes || sizes;
+  byId('product-sizes').innerHTML = productSizes.map((size) => `
     <label class="size-option">
       <input class="sr-only" type="radio" name="size" value="${size}" required>
       <span>${size}</span>
@@ -155,7 +193,8 @@ for (const dialog of [productDialog, cartDialog]) {
 productForm.addEventListener('submit', (event) => {
   event.preventDefault();
   const size = new FormData(productForm).get('size');
-  if (!sizes.includes(size)) return;
+  const allowedSizes = (products[selectedProductId] && products[selectedProductId].sizes) || sizes;
+  if (!allowedSizes.includes(size)) return;
   const existing = cart.find((item) => item.productId === selectedProductId && item.size === size);
   if (existing) existing.quantity++;
   else cart.push({ productId: selectedProductId, size, quantity: 1 });
@@ -208,7 +247,7 @@ checkoutForm.addEventListener('submit', (event) => {
   updateCart();
   checkoutForm.reset();
   showCartStage('success');
-  showToast('Commande test confirmée !');
+  showToast('Commande NORIVAI enregistrée !');
 });
 
 function initScrollEffects() {

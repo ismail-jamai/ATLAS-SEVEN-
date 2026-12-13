@@ -3,160 +3,318 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101311">
-  <meta name="description" content="Découvrez les maillots Home et Away de la collection Maroc par Atlas Seven.">
-  <title>Atlas Seven | Collection Maroc</title>
-  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#0c0d0c">
+  <meta name="description" content="NORIVAI – Wear Your Pride. Découvrez notre collection exclusive de maillots sportifs inspirés de la culture marocaine.">
+  <title>NORIVAI | Wear Your Pride — Collection Maroc</title>
+  <link rel="icon" href="assets/norivai-logo.jpg">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Aller au contenu</a>
-  <div class="topline">ATLAS SEVEN <span aria-hidden="true">✦</span> COLLECTION MAROC</div>
+  <div class="topline">NORIVAI <span aria-hidden="true">✦</span> WEAR YOUR PRIDE <span aria-hidden="true">✦</span> COLLECTION MAROC</div>
+
   <header class="site-header" id="top">
     <div class="shell header-inner">
-      <a class="wordmark" href="#top" aria-label="Atlas Seven, accueil"><span class="brand-icon" aria-hidden="true">✦</span> ATLAS<span class="brand-seven">SEVEN</span></a>
+      <a class="wordmark" href="#top" aria-label="NORIVAI, accueil">
+        <img class="brand-crest" src="assets/norivai-logo.jpg" alt="" width="36" height="36">
+        <span>NORI<span class="brand-gold">VAI</span></span>
+      </a>
       <nav aria-label="Navigation principale">
-        <a href="#collection">La collection</a>
-        <a href="#details">Savoir-faire</a>
-        <a href="#histoire">Notre histoire</a>
+        <a href="#top">Accueil</a>
+        <a href="#boutique">Boutique</a>
+        <a href="#apropos">À propos</a>
+        <a href="#guide">Guide</a>
+        <a href="#contact">Contact</a>
       </nav>
-      <button class="cart-toggle" type="button" id="cart-toggle"><span class="bag-icon" aria-hidden="true"></span> Panier <span id="cart-count" class="cart-count">0</span></button>
+      <button class="cart-toggle" type="button" id="cart-toggle">
+        <span class="bag-icon" aria-hidden="true"></span>
+        <span>Panier</span>
+        <span id="cart-count" class="cart-count">0</span>
+      </button>
     </div>
   </header>
+
   <main id="main">
+    <!-- 1. ACCUEIL / HERO -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-pattern" aria-hidden="true"></div>
       <div class="shell hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow hero-anim" style="--d: 0"><span></span> Collection spéciale Maroc</p>
-          <h1 id="hero-title" class="hero-anim" style="--d: 1">PORTEZ LES<br>COULEURS<span>.</span></h1>
-          <p class="hero-description hero-anim" style="--d: 2">Deux maillots inspirés du Maroc, de son patrimoine et de la passion qui nous rassemble.</p>
-          <div class="hero-actions hero-anim" style="--d: 3">
-            <a class="button button-red" href="#collection">Découvrir la collection</a>
-            <a class="button button-ghost" href="#histoire">Notre histoire</a>
+          <p class="eyebrow hero-anim" style="--d: 0"><span></span> NORIVAI — Collection Maroc</p>
+          <h1 id="hero-title" class="hero-anim" style="--d: 1">WEAR YOUR<br><span>PRIDE</span>.</h1>
+          <p class="hero-subtitle hero-anim" style="--d: 2">L’élégance du sport, l’inspiration du Maroc</p>
+          <p class="hero-description hero-anim" style="--d: 3">Découvrez notre collection exclusive de maillots sportifs inspirés de la culture marocaine, alliant patrimoine, zellige et performance.</p>
+          <div class="hero-actions hero-anim" style="--d: 4">
+            <a class="button button-gold" href="#boutique">Découvrir la collection</a>
+            <a class="button button-ghost" href="#apropos">À propos de NORIVAI</a>
           </div>
-          <ul class="hero-specs hero-anim" style="--d: 4" aria-label="Points forts de la collection">
+          <ul class="hero-specs hero-anim" style="--d: 5" aria-label="Points forts de la collection">
             <li><span>✦</span> Tissu respirant</li>
             <li><span>✦</span> Écusson brodé</li>
-            <li><span>✦</span> Tailles S – XXL</li>
+            <li><span>✦</span> Paiement à la livraison</li>
           </ul>
         </div>
-        <figure class="hero-figure hero-anim-figure">
-          <span class="hero-badge">ÉDITION MAROC</span>
-          <img src="assets/maroc-home.jpg" width="1254" height="1254" alt="Maillot rouge Maroc Home, avec col vert et étoile marocaine" fetchpriority="high">
-          <figcaption><span>MAROC HOME</span><span>ROUGE / VERT</span></figcaption>
-        </figure>
+
+        <div class="hero-trio hero-anim-figure" aria-label="Aperçu des trois maillots de la collection Maroc">
+          <button type="button" class="trio-card trio-left" data-product="home" aria-label="Voir le maillot ATLAS LEGEND">
+            <img src="assets/maroc-home.jpg" alt="Maillot ATLAS LEGEND rouge, vert et doré" width="1024" height="1024">
+            <span>ATLAS LEGEND</span>
+          </button>
+          <button type="button" class="trio-card trio-center" data-product="away" aria-label="Voir le Maillot Blanc – Away">
+            <img src="assets/maroc-away.jpg" alt="Maillot Blanc – Away" width="1024" height="1024">
+            <span>BLANC AWAY</span>
+          </button>
+          <button type="button" class="trio-card trio-right" data-product="black" aria-label="Voir le maillot ATLAS NIGHT">
+            <img src="assets/maroc-black.jpg" alt="Maillot ATLAS NIGHT noir, vert émeraude et doré" width="1024" height="1280">
+            <span>ATLAS NIGHT</span>
+          </button>
+        </div>
       </div>
     </section>
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>ATLAS SEVEN ✦ COLLECTION MAROC</span>
-        <span>ÉDITION SUPPORTER</span>
-        <span>MOTIFS GÉOMÉTRIQUES ZELLIGE</span>
-        <span>ROUGE PASSION · BLANC ÉLÉGANCE</span>
+        <span>NORIVAI ✦ WEAR YOUR PRIDE</span>
+        <span>COLLECTION MAROC EXCLUSIVE</span>
+        <span>3 MAILLOTS EMBLÉMATIQUES</span>
+        <span>MOTIFS ZELLIGE &amp; IDENTITÉ MAROCAINE</span>
         <span>LIVRAISON PARTOUT AU MAROC</span>
-        <span>ATLAS SEVEN ✦ COLLECTION MAROC</span>
-        <span>ÉDITION SUPPORTER</span>
-        <span>MOTIFS GÉOMÉTRIQUES ZELLIGE</span>
-        <span>ROUGE PASSION · BLANC ÉLÉGANCE</span>
+        <span>NORIVAI ✦ WEAR YOUR PRIDE</span>
+        <span>COLLECTION MAROC EXCLUSIVE</span>
+        <span>3 MAILLOTS EMBLÉMATIQUES</span>
+        <span>MOTIFS ZELLIGE &amp; IDENTITÉ MAROCAINE</span>
         <span>LIVRAISON PARTOUT AU MAROC</span>
       </div>
     </div>
 
-    <section class="collection shell" id="collection" aria-labelledby="collection-title">
+    <!-- 2. BOUTIQUE / NOS PRODUITS -->
+    <section class="collection shell" id="boutique" aria-labelledby="collection-title">
       <div class="section-heading" data-reveal>
-        <div><p class="eyebrow"><span></span> La collection</p><h2 id="collection-title">DEUX MAILLOTS.<br>UNE MÊME IDENTITÉ.</h2></div>
-        <p>Le rouge de la passion. Le blanc de l’élégance. Deux façons de porter les couleurs du Maroc.</p>
+        <div>
+          <p class="eyebrow"><span></span> Nos Produits</p>
+          <h2 id="collection-title">TROIS MAILLOTS.<br>UNE MÊME FIERTÉ.</h2>
+        </div>
+        <p>Le blanc de l’élégance, le noir de l’audace et le rouge de la passion. Choisissez votre style et commandez en quelques clics.</p>
       </div>
+
       <div class="products">
         <article class="product" data-reveal data-delay="1">
-          <button class="product-photo" type="button" data-product="home" aria-label="Voir le maillot Maroc Home">
-            <span class="product-tag">HOME</span>
+          <button class="product-photo" type="button" data-product="home" aria-label="Voir le maillot ATLAS LEGEND">
+            <span class="product-tag">PRODUIT 1</span>
             <span class="product-quick">Aperçu rapide →</span>
-            <img src="assets/maroc-home.jpg" alt="Maillot rouge Maroc Home" width="1254" height="1254" loading="lazy">
+            <img src="assets/maroc-home.jpg" alt="Maillot ATLAS LEGEND rouge, vert et doré" width="1024" height="1024" loading="lazy">
           </button>
           <div class="product-caption">
             <div>
-              <h3>Maroc Home</h3>
-              <p class="product-meta"><span class="swatches" aria-hidden="true"><i style="--c:#c51e36"></i><i style="--c:#123f33"></i></span> Rouge / Vert</p>
+              <h3>ATLAS LEGEND</h3>
+              <p class="product-meta"><span class="swatches" aria-hidden="true"><i style="--c:#c51e36"></i><i style="--c:#123f33"></i><i style="--c:#d4af37"></i></span> Rouge, vert et doré</p>
             </div>
-            <strong>349 DH</strong>
+            <strong>199 DH</strong>
           </div>
           <button class="button button-outline" type="button" data-product="home">Choisir ma taille <span aria-hidden="true">+</span></button>
         </article>
+
         <article class="product" data-reveal data-delay="2">
-          <button class="product-photo" type="button" data-product="away" aria-label="Voir le maillot Maroc Away">
-            <span class="product-tag">AWAY</span>
+          <button class="product-photo" type="button" data-product="away" aria-label="Voir le Maillot Blanc – Away">
+            <span class="product-tag">PRODUIT 2</span>
             <span class="product-quick">Aperçu rapide →</span>
-            <img src="assets/maroc-away.jpg" alt="Maillot blanc Maroc Away à bande rouge et finitions vertes" width="1254" height="1254" loading="lazy">
+            <img src="assets/maroc-away.jpg" alt="Maillot blanc Maroc Away à bande rouge et finitions vertes" width="1024" height="1024" loading="lazy">
           </button>
           <div class="product-caption">
             <div>
-              <h3>Maroc Away</h3>
-              <p class="product-meta"><span class="swatches" aria-hidden="true"><i style="--c:#ffffff"></i><i style="--c:#c51e36"></i><i style="--c:#123f33"></i></span> Blanc / Rouge / Vert</p>
+              <h3>Maillot Blanc – Away</h3>
+              <p class="product-meta"><span class="swatches" aria-hidden="true"><i style="--c:#ffffff"></i><i style="--c:#c51e36"></i><i style="--c:#123f33"></i></span> Réf. LDA-001 · Blanc, rouge et vert</p>
             </div>
-            <strong>349 DH</strong>
+            <strong>250 MAD</strong>
           </div>
           <button class="button button-outline" type="button" data-product="away">Choisir ma taille <span aria-hidden="true">+</span></button>
         </article>
-      </div>
-    </section>
 
-    <section class="details shell" id="details" aria-labelledby="details-title">
-      <div class="details-grid">
-        <article class="detail-card" data-reveal data-delay="1">
-          <span class="detail-num" aria-hidden="true">01</span>
-          <h3 id="details-title">Tissu Technique</h3>
-          <p>Matière légère et respirante pensée pour offrir un confort optimal en tribune comme au quotidien.</p>
-        </article>
-        <article class="detail-card" data-reveal data-delay="2">
-          <span class="detail-num" aria-hidden="true">02</span>
-          <h3>Finitions Soignées</h3>
-          <p>Col travaillé, coutures renforcées et détails contrastés rouge et vert fidèles aux couleurs nationales.</p>
-        </article>
-        <article class="detail-card" data-reveal data-delay="3">
-          <span class="detail-num" aria-hidden="true">03</span>
-          <h3>Héritage Zellige</h3>
-          <p>Des motifs géométriques subtils inspirés de l’artisanat et de l’architecture marocaine.</p>
+        <article class="product product-featured" data-reveal data-delay="3">
+          <button class="product-photo" type="button" data-product="black" aria-label="Voir le maillot ATLAS NIGHT">
+            <span class="product-tag tag-gold">PRODUIT 3</span>
+            <span class="product-quick">Aperçu rapide →</span>
+            <img src="assets/maroc-black.jpg" alt="Maillot ATLAS NIGHT noir, vert émeraude et doré avec grande étoile marocaine" width="1024" height="1280" loading="lazy">
+          </button>
+          <div class="product-caption">
+            <div>
+              <h3>ATLAS NIGHT</h3>
+              <p class="product-meta"><span class="swatches" aria-hidden="true"><i style="--c:#161816"></i><i style="--c:#123f33"></i><i style="--c:#d4af37"></i></span> Noir, vert émeraude et doré</p>
+            </div>
+            <strong>229 DH</strong>
+          </div>
+          <button class="button button-gold-outline" type="button" data-product="black">Choisir ma taille <span aria-hidden="true">+</span></button>
         </article>
       </div>
     </section>
 
-    <section class="story" id="histoire" aria-labelledby="story-title">
-      <div class="shell story-inner" data-reveal>
-        <p class="eyebrow"><span></span> Notre histoire</p>
-        <h2 id="story-title">LE FOOTBALL.<br>LA CULTURE.<br>LA FIERTÉ MAROCAINE.</h2>
-        <p>Les couleurs du drapeau, les motifs géométriques et les lignes de l’architecture marocaine se retrouvent dans une collection pensée pour les supporters.</p>
-        <a class="button button-light" href="#collection">Voir les maillots</a>
+    <!-- 4. À PROPOS DE NORIVAI -->
+    <section class="about" id="apropos" aria-labelledby="about-title">
+      <div class="shell about-grid">
+        <div class="about-media" data-reveal>
+          <img src="assets/norivai-logo.jpg" alt="Blason officiel NORIVAI – Wear Your Pride avec lion doré et étoile marocaine" width="1024" height="1024" loading="lazy">
+        </div>
+        <div class="about-copy" data-reveal data-delay="1">
+          <p class="eyebrow"><span></span> À propos de NORIVAI</p>
+          <h2 id="about-title">LE SPORT, LA MODE<br>&amp; L’IDENTITÉ MAROCAINE.</h2>
+          <p class="about-lead">NORIVAI est une marque marocaine qui associe l’énergie du football, l’élégance streetwear et la richesse du patrimoine national.</p>
+          <p>Chaque pièce est pensée avec des motifs inspirés du zellige et de l’architecture marocaine, des tissus techniques respirants et des finitions brodées pour porter nos couleurs avec fierté.</p>
+          <div class="about-pillars">
+            <div><strong>01</strong><span>Tissu technique léger</span></div>
+            <div><strong>02</strong><span>Motifs zellige exclusifs</span></div>
+            <div><strong>03</strong><span>Coupe moderne S–XXL</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GUIDE DES TAILLES -->
+    <section class="guide shell" id="guide" aria-labelledby="guide-title">
+      <div class="section-heading" data-reveal>
+        <div>
+          <p class="eyebrow"><span></span> Guide des tailles</p>
+          <h2 id="guide-title">TROUVEZ VOTRE<br>COUPE IDÉALE.</h2>
+        </div>
+        <p>Nos maillots ont une coupe sportive confortable. En cas d’hésitation entre deux tailles, choisissez la taille au-dessus.</p>
+      </div>
+
+      <div class="table-wrap" data-reveal data-delay="1">
+        <table class="size-table">
+          <thead>
+            <tr>
+              <th>Taille</th>
+              <th>Poitrine (cm)</th>
+              <th>Longueur (cm)</th>
+              <th>Stature conseillée</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>S</strong></td><td>92 – 97</td><td>70</td><td>1m65 – 1m73</td></tr>
+            <tr><td><strong>M</strong></td><td>98 – 103</td><td>72</td><td>1m73 – 1m79</td></tr>
+            <tr><td><strong>L</strong></td><td>104 – 109</td><td>74</td><td>1m79 – 1m85</td></tr>
+            <tr><td><strong>XL</strong></td><td>110 – 116</td><td>77</td><td>1m85 – 1m92</td></tr>
+            <tr><td><strong>XXL</strong></td><td>117 – 123</td><td>79</td><td>1m90 +</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6 & 7. COMMENT COMMANDER + LIVRAISON & PAIEMENT -->
+    <section class="process" id="commander" aria-labelledby="process-title">
+      <div class="shell">
+        <div class="section-heading" data-reveal>
+          <div>
+            <p class="eyebrow"><span></span> Comment commander</p>
+            <h2 id="process-title">COMMANDEZ EN<br>4 ÉTAPES SIMPLES.</h2>
+          </div>
+          <p>Un processus rapide, clair et sans carte bancaire requise.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card" data-reveal data-delay="1">
+            <span class="step-num">01</span>
+            <h3>Choisissez votre maillot</h3>
+            <p>Sélectionnez votre modèle préféré : ATLAS LEGEND, Maillot Blanc – Away ou ATLAS NIGHT.</p>
+          </article>
+          <article class="step-card" data-reveal data-delay="2">
+            <span class="step-num">02</span>
+            <h3>Sélectionnez votre taille</h3>
+            <p>Choisissez votre taille (S à XXL) puis ajoutez l’article à votre panier.</p>
+          </article>
+          <article class="step-card" data-reveal data-delay="3">
+            <span class="step-num">03</span>
+            <h3>Validez vos coordonnées</h3>
+            <p>Indiquez votre nom, numéro de téléphone, ville et adresse de livraison.</p>
+          </article>
+          <article class="step-card" data-reveal data-delay="3">
+            <span class="step-num">04</span>
+            <h3>Recevez &amp; payez</h3>
+            <p>Livraison rapide partout au Maroc avec paiement en espèces à la réception.</p>
+          </article>
+        </div>
+
+        <div class="delivery-banner" id="livraison" data-reveal>
+          <div class="delivery-item">
+            <span class="delivery-icon" aria-hidden="true">✦</span>
+            <div>
+              <h3>Livraison partout au Maroc</h3>
+              <p>Expédition sous 24h à 72h ouvrées vers toutes les villes du Royaume (30 DH).</p>
+            </div>
+          </div>
+          <div class="delivery-item">
+            <span class="delivery-icon" aria-hidden="true">✓</span>
+            <div>
+              <h3>Paiement à la livraison</h3>
+              <p>Réglez votre commande directement en espèces auprès du livreur après réception.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACTEZ-NOUS -->
+    <section class="contact shell" id="contact" aria-labelledby="contact-title">
+      <div class="contact-box" data-reveal>
+        <div class="contact-intro">
+          <p class="eyebrow"><span></span> Contactez-nous</p>
+          <h2 id="contact-title">UNE QUESTION ?<br>NOUS SOMMES À VOTRE ÉCOUTE !</h2>
+          <p>Contactez-nous pour toute information concernant nos produits et vos commandes.</p>
+          <p class="contact-signature">NORIVAI – WEAR YOUR PRIDE</p>
+        </div>
+
+        <div class="contact-cards">
+          <a class="contact-card" href="tel:0511239084">
+            <span class="contact-label">Téléphone</span>
+            <strong>0511239084</strong>
+          </a>
+          <a class="contact-card" href="mailto:norivai2027@gmail.com">
+            <span class="contact-label">E-mail</span>
+            <strong>norivai2027@gmail.com</strong>
+          </a>
+          <a class="contact-card" href="https://instagram.com/Norivai.shop" target="_blank" rel="noopener noreferrer">
+            <span class="contact-label">Instagram</span>
+            <strong>@Norivai.shop</strong>
+          </a>
+          <a class="contact-card" href="https://www.tiktok.com/@Norivai.shop" target="_blank" rel="noopener noreferrer">
+            <span class="contact-label">TikTok</span>
+            <strong>@Norivai.shop</strong>
+          </a>
+        </div>
       </div>
     </section>
   </main>
+
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <a class="wordmark" href="#top" aria-label="Atlas Seven, retour en haut"><span class="brand-icon" aria-hidden="true">✦</span> ATLAS<span class="brand-seven">SEVEN</span></a>
-      <p>Boutique de démonstration · Prix indicatifs · Commandes simulées</p>
+      <a class="wordmark" href="#top" aria-label="NORIVAI, retour en haut">
+        <img class="brand-crest" src="assets/norivai-logo.jpg" alt="" width="32" height="32">
+        <span>NORI<span class="brand-gold">VAI</span></span>
+      </a>
+      <p>NORIVAI – WEAR YOUR PRIDE · Collection Maroc</p>
       <a class="footer-top" href="#top">Haut de page ↑</a>
     </div>
   </footer>
 
+  <!-- 3. FICHE PRODUIT (DIALOG) -->
   <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-title">
     <div class="product-dialog-grid">
       <button type="button" class="close-button" data-close aria-label="Fermer la fiche produit">×</button>
       <img id="product-image" alt="" width="1254" height="1254">
       <form id="product-form" class="product-info">
-        <p class="eyebrow"><span></span> Collection Maroc</p>
+        <p class="eyebrow"><span></span> NORIVAI — <span id="product-ref">Collection Maroc</span></p>
         <h2 id="product-title"></h2>
         <p id="product-description"></p>
+        <ul class="product-specs" id="product-specs"></ul>
         <strong class="product-price" id="product-price"></strong>
-        <fieldset><legend>Taille</legend><div class="size-list" id="product-sizes"></div></fieldset>
-        <button class="button button-red" type="submit">Ajouter au panier</button>
+        <fieldset><legend>Choisir une taille</legend><div class="size-list" id="product-sizes"></div></fieldset>
+        <button class="button button-gold" type="submit">Ajouter au panier</button>
       </form>
     </div>
   </dialog>
 
+  <!-- PANIER & COMMANDE (DRAWER) -->
   <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
     <div class="cart-frame">
       <header class="cart-header"><h2 id="cart-title" tabindex="-1">Votre panier</h2><button type="button" class="close-button" data-close aria-label="Fermer le panier">×</button></header>
@@ -164,12 +322,12 @@
         <div id="cart-items" class="cart-items"></div>
         <div class="cart-summary" id="cart-summary" hidden>
           <div><strong>Sous-total</strong><strong id="cart-subtotal"></strong></div>
-          <p>Livraison calculée à l’étape suivante.</p>
-          <button type="button" class="button button-red" id="checkout-toggle">Passer la commande</button>
+          <p>Livraison partout au Maroc : 30 DH.</p>
+          <button type="button" class="button button-gold" id="checkout-toggle">Passer la commande</button>
         </div>
       </div>
       <form id="checkout-stage" class="checkout-stage" hidden>
-        <p class="demo-notice">Commande de démonstration. Utilisez des informations fictives.</p>
+        <p class="demo-notice">Paiement en espèces à la livraison partout au Maroc.</p>
         <label>Nom complet <input name="name" required maxlength="100" placeholder="Ex. Yasmine Amrani"></label>
         <label>Numéro de téléphone <input type="tel" name="phone" autocomplete="tel" required maxlength="30" placeholder="Ex. 06 00 00 00 00"></label>
         <label>Ville <input name="city" required maxlength="100" placeholder="Ex. Casablanca"></label>
@@ -179,17 +337,18 @@
           <div><span>Livraison au Maroc</span><strong id="checkout-delivery"></strong></div>
           <div><strong>Total</strong><strong id="checkout-total"></strong></div>
         </div>
-        <p class="payment-note">Paiement à la livraison (simulé)</p>
-        <button type="submit" class="button button-red">Confirmer la commande test</button>
+        <p class="payment-note">Paiement à la livraison</p>
+        <button type="submit" class="button button-gold">Confirmer la commande</button>
         <button type="button" class="text-button" id="back-to-cart">Retour au panier</button>
       </form>
       <div id="success-stage" class="success-stage" hidden>
         <span class="success-icon" aria-hidden="true">✓</span>
-        <p>Votre commande test est confirmée. Aucun paiement n’a été effectué.</p>
-        <button class="button button-red" type="button" data-close>Continuer mes achats</button>
+        <p>Votre commande NORIVAI est enregistrée ! Notre équipe vous contactera rapidement pour la confirmation.</p>
+        <button class="button button-gold" type="button" data-close>Continuer mes achats</button>
       </div>
     </div>
   </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <div class="sr-only" id="shop-status" role="status"></div>
 </body>
