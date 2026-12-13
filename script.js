@@ -3,7 +3,7 @@ const products = {
     name: 'ATLAS LEGEND',
     ref: 'Produit 1 · Collection Maroc',
     image: 'assets/maroc-home.jpg',
-    price: 199,
+    price: 349,
     currency: 'DH',
     sizes: ['S', 'M', 'L', 'XL'],
     description: 'Un maillot sportif et dynamique inspiré des couleurs du Maroc.',
@@ -18,8 +18,8 @@ const products = {
     name: 'Maillot Blanc – Away',
     ref: 'Produit 2 · Réf. LDA-001',
     image: 'assets/maroc-away.jpg',
-    price: 250,
-    currency: 'MAD',
+    price: 349,
+    currency: 'DH',
     description: 'Un maillot qui représente l’élégance et la fierté marocaine.',
     specs: [
       ['Couleur', 'Blanc, rouge et vert'],
@@ -32,7 +32,7 @@ const products = {
     name: 'ATLAS NIGHT',
     ref: 'Produit 3 · Édition Luxe',
     image: 'assets/maroc-black.jpg',
-    price: 229,
+    price: 349,
     currency: 'DH',
     sizes: ['S', 'M', 'L', 'XL'],
     description: 'Style élégant, sportif et luxueux.',
@@ -49,7 +49,7 @@ const sizes = ['S', 'M', 'L', 'XL', 'XXL'];
 const delivery = 30;
 const storageKey = 'norivai-cart-v1';
 const byId = (id) => document.getElementById(id);
-const money = (amount, currency = 'MAD') => `${amount.toLocaleString('fr-MA')} ${currency}`;
+const money = (amount, currency = 'DH') => `${amount.toLocaleString('fr-MA')} ${currency}`;
 const lineTotal = (item) => products[item.productId].price * item.quantity;
 const subtotal = () => cart.reduce((sum, item) => sum + lineTotal(item), 0);
 const productDialog = byId('product-dialog');
