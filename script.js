@@ -291,6 +291,106 @@ function initScrollEffects() {
 updateCart();
 initScrollEffects();
 
+const reviewsKey = 'norivai-reviews-v1';
+const defaultReviews = [
+  {
+    author: 'Yassine B.',
+    city: 'Casablanca',
+    jersey: 'ATLAS LEGEND',
+    rating: 5,
+    comment: 'Qualité incroyable ! Le tissu est léger, les détails géométriques et le col vert rendent vraiment bien.'
+  },
+  {
+    author: 'Salma E.',
+    city: 'Rabat',
+    jersey: 'ATLAS NIGHT',
+    rating: 5,
+    comment: 'Le noir et doré est magnifique en vrai. Reçu en 48h avec paiement à la livraison sans aucun souci.'
+  },
+  {
+    author: 'Hamza K.',
+    city: 'Marrakech',
+    jersey: 'Maillot Blanc – Away',
+    rating: 5,
+    comment: 'Coupe sportive parfaite, j’ai pris taille L grâce au guide des tailles. Très fier de le porter.'
+  },
+  {
+    author: 'Mehdi T.',
+    city: 'Tanger',
+    jersey: 'ATLAS NIGHT',
+    rating: 4,
+    comment: 'Très belles finitions sur l’étoile marocaine. Service client réactif sur Instagram.'
+  }
+];
+
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, (ch) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[ch]));
+}
+
+function restoreReviews() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(reviewsKey) || 'null');
+    if (Array.isArray(saved) && saved.length) return saved;
+  } catch {
+    // Fallback to default reviews.
+  }
+  return [...defaultReviews];
+}
+
+let reviews = restoreReviews();
+
+function renderReviews() {
+  const list = byId('reviews-list');
+  if (!list) return;
+  list.innerHTML = reviews.map((rev) => {
+    const starsCount = Math.min(5, Math.max(1, Number(rev.rating) || 5));
+    const stars = '★'.repeat(starsCount) + '☆'.repeat(5 - starsCount);
+    return `
+      <article class="review-card">
+        <div class="review-stars" aria-label="${starsCount} sur 5 étoiles">${stars}</div>
+        <p class="review-text">“${escapeHtml(rev.comment)}”</p>
+        <div class="review-meta">
+          <strong>${escapeHtml(rev.author)} · ${escapeHtml(rev.city)}</strong>
+          <span>${escapeHtml(rev.jersey)}</span>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+const reviewForm = byId('review-form');
+if (reviewForm) {
+  reviewForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(reviewForm);
+    const author = (data.get('author') || '').toString().trim();
+    const city = (data.get('city') || '').toString().trim();
+    const jersey = (data.get('jersey') || '').toString().trim();
+    const comment = (data.get('comment') || '').toString().trim();
+    const rating = Number(data.get('rating')) || 5;
+    if (!author || !city || !comment) return;
+
+    reviews.unshift({ author, city, jersey, rating, comment });
+    try {
+      localStorage.setItem(reviewsKey, JSON.stringify(reviews));
+    } catch {
+      // Ignore storage errors in private mode.
+    }
+    renderReviews();
+    reviewForm.reset();
+    byId('star-5').checked = true;
+    showToast('Merci ! Votre avis a été publié.');
+  });
+}
+
+renderReviews();
+
 const menuToggle = byId('menu-toggle');
 const siteHeader = document.querySelector('.site-header');
 if (menuToggle && siteHeader) {

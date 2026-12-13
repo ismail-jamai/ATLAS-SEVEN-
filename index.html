@@ -24,10 +24,11 @@
       </a>
       <nav id="main-nav" aria-label="Navigation principale">
         <a href="#top">Accueil</a>
-        <a href="#boutique">Boutique</a>
         <a href="#apropos">À propos</a>
+        <a href="#boutique">Boutique</a>
         <a href="#guide" class="nav-desktop-only">Guide</a>
         <a href="#contact">Contact</a>
+        <a href="#avis" class="nav-desktop-only">Avis</a>
       </nav>
       <button class="cart-toggle" type="button" id="cart-toggle">
         <span class="bag-icon" aria-hidden="true"></span>
@@ -93,7 +94,27 @@
       </div>
     </div>
 
-    <!-- 2. BOUTIQUE / NOS PRODUITS -->
+    <!-- 2. À PROPOS DE NORIVAI -->
+    <section class="about" id="apropos" aria-labelledby="about-title">
+      <div class="shell about-grid">
+        <div class="about-media" data-reveal>
+          <img src="assets/norivai-logo.jpg" alt="Blason officiel NORIVAI – Wear Your Pride avec lion doré et étoile marocaine" width="1024" height="1024" loading="lazy">
+        </div>
+        <div class="about-copy" data-reveal data-delay="1">
+          <p class="eyebrow"><span></span> À propos de NORIVAI</p>
+          <h2 id="about-title">LE SPORT, LA MODE<br>&amp; L’IDENTITÉ MAROCAINE.</h2>
+          <p class="about-lead">NORIVAI est une marque marocaine qui associe l’énergie du football, l’élégance streetwear et la richesse du patrimoine national.</p>
+          <p>Chaque pièce est pensée avec des motifs inspirés du zellige et de l’architecture marocaine, des tissus techniques respirants et des finitions brodées pour porter nos couleurs avec fierté.</p>
+          <div class="about-pillars">
+            <div><strong>01</strong><span>Tissu technique léger</span></div>
+            <div><strong>02</strong><span>Motifs zellige exclusifs</span></div>
+            <div><strong>03</strong><span>Coupe moderne S–XXL</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BOUTIQUE / NOS PRODUITS -->
     <section class="collection shell" id="boutique" aria-labelledby="collection-title">
       <div class="section-heading" data-reveal>
         <div>
@@ -151,26 +172,6 @@
           </div>
           <button class="button button-gold-outline" type="button" data-product="black">Choisir ma taille <span aria-hidden="true">+</span></button>
         </article>
-      </div>
-    </section>
-
-    <!-- 4. À PROPOS DE NORIVAI -->
-    <section class="about" id="apropos" aria-labelledby="about-title">
-      <div class="shell about-grid">
-        <div class="about-media" data-reveal>
-          <img src="assets/norivai-logo.jpg" alt="Blason officiel NORIVAI – Wear Your Pride avec lion doré et étoile marocaine" width="1024" height="1024" loading="lazy">
-        </div>
-        <div class="about-copy" data-reveal data-delay="1">
-          <p class="eyebrow"><span></span> À propos de NORIVAI</p>
-          <h2 id="about-title">LE SPORT, LA MODE<br>&amp; L’IDENTITÉ MAROCAINE.</h2>
-          <p class="about-lead">NORIVAI est une marque marocaine qui associe l’énergie du football, l’élégance streetwear et la richesse du patrimoine national.</p>
-          <p>Chaque pièce est pensée avec des motifs inspirés du zellige et de l’architecture marocaine, des tissus techniques respirants et des finitions brodées pour porter nos couleurs avec fierté.</p>
-          <div class="about-pillars">
-            <div><strong>01</strong><span>Tissu technique léger</span></div>
-            <div><strong>02</strong><span>Motifs zellige exclusifs</span></div>
-            <div><strong>03</strong><span>Coupe moderne S–XXL</span></div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -286,6 +287,47 @@
             <strong>@Norivai.shop</strong>
           </a>
         </div>
+      </div>
+    </section>
+
+    <!-- 9. AVIS CLIENTS -->
+    <section class="reviews shell" id="avis" aria-labelledby="reviews-title">
+      <div class="section-heading" data-reveal>
+        <div>
+          <p class="eyebrow"><span></span> Avis clients</p>
+          <h2 id="reviews-title">VOTRE AVIS COMPTE.<br>ILS PORTENT NORIVAI.</h2>
+        </div>
+        <p>Découvrez les retours de nos clients partout au Maroc et partagez votre propre expérience.</p>
+      </div>
+
+      <div class="reviews-layout">
+        <div class="reviews-grid" id="reviews-list" aria-live="polite"></div>
+
+        <form class="review-form-card" id="review-form" data-reveal data-delay="1">
+          <h3>Laisser un avis</h3>
+          <p class="review-form-note">Partagez votre expérience avec la communauté NORIVAI.</p>
+          <label>Nom complet <input name="author" required maxlength="60" placeholder="Ex. Amine Bennani"></label>
+          <label>Ville <input name="city" required maxlength="50" placeholder="Ex. Casablanca"></label>
+          <label>Maillot commandé
+            <select name="jersey" required>
+              <option value="ATLAS LEGEND">ATLAS LEGEND</option>
+              <option value="Maillot Blanc – Away">Maillot Blanc – Away</option>
+              <option value="ATLAS NIGHT">ATLAS NIGHT</option>
+            </select>
+          </label>
+          <fieldset class="rating-fieldset">
+            <legend>Note</legend>
+            <div class="star-rating">
+              <input type="radio" name="rating" id="star-5" value="5" checked><label for="star-5" title="5 étoiles">★</label>
+              <input type="radio" name="rating" id="star-4" value="4"><label for="star-4" title="4 étoiles">★</label>
+              <input type="radio" name="rating" id="star-3" value="3"><label for="star-3" title="3 étoiles">★</label>
+              <input type="radio" name="rating" id="star-2" value="2"><label for="star-2" title="2 étoiles">★</label>
+              <input type="radio" name="rating" id="star-1" value="1"><label for="star-1" title="1 étoile">★</label>
+            </div>
+          </fieldset>
+          <label>Votre avis <textarea name="comment" rows="3" required maxlength="320" placeholder="Qualité du tissu, coupe, livraison..."></textarea></label>
+          <button type="submit" class="button button-gold">Publier mon avis</button>
+        </form>
       </div>
     </section>
   </main>
