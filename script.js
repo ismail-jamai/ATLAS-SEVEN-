@@ -46,7 +46,7 @@ const products = {
   }
 };
 const sizes = ['S', 'M', 'L', 'XL', 'XXL'];
-const delivery = 30;
+const delivery = 25;
 const storageKey = 'norivai-cart-v1';
 const byId = (id) => document.getElementById(id);
 const money = (amount, currency = 'DH') => `${amount.toLocaleString('fr-MA')} ${currency}`;

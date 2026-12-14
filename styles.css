@@ -584,6 +584,7 @@ dialog[open]::backdrop { animation: fadeIn .25s ease forwards; }
 .product-dialog .close-button { position: absolute; top: .75rem; right: .75rem; z-index: 2; }
 .product-dialog img { height: 100%; object-fit: cover; }
 .product-info { display: grid; align-content: center; gap: .85rem; padding: 3.4rem 1.6rem 1.6rem; }
+.product-meta { display: grid; gap: .25rem; }
 .product-info h2, .cart-header h2 { line-height: 1.1; font-size: clamp(1.65rem, 4vw, 2.25rem); }
 .product-info > p:not(.eyebrow) { color: var(--muted); }
 .product-specs { display: grid; gap: .35rem; padding: .75rem .9rem; background: var(--ink); border-left: 3px solid var(--gold); font-size: .88rem; color: #d8dcd2; }
